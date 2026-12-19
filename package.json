@@ -1,0 +1,55 @@
+{
+  "name": "@traxer/powersports-mcp",
+  "version": "0.5.1",
+  "description": "Traxer Powersports Consequential Truth MCP server (stdio & Streamable HTTP proxy to https://www.traxer.ai/api/v1/mcp)",
+  "type": "module",
+  "mcpName": "ai.traxer/powersports-mcp",
+  "bin": {
+    "traxer-powersports-mcp": "./powersports-mcp-server.mjs",
+    "powersports-mcp": "./powersports-mcp-server.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "powersports-mcp-server.mjs",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "modelcontextprotocol",
+    "powersports",
+    "atv",
+    "utv",
+    "side-by-side",
+    "snowmobile",
+    "watercraft",
+    "vin-decode",
+    "maintenance-schedule",
+    "fitment",
+    "oem-specs",
+    "oem-manuals",
+    "diagnostics",
+    "cpsc-recalls",
+    "polaris",
+    "can-am",
+    "honda",
+    "yamaha",
+    "traxer"
+  ],
+  "homepage": "https://www.traxer.ai/developers",
+  "bugs": {
+    "url": "https://github.com/traxer-ai/powersports-mcp/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/traxer-ai/powersports-mcp.git"
+  }
+}

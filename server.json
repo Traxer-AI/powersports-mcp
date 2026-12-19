@@ -1,0 +1,51 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.traxer/powersports-mcp",
+  "title": "Traxer Powersports Consequential Truth MCP",
+  "description": "Verified OEM powersports specs, VIN decode, maintenance, CPSC recalls & diagnostics (8 tools).",
+  "version": "0.5.1",
+  "websiteUrl": "https://www.traxer.ai/developers",
+  "icons": [
+    {
+      "src": "https://www.traxer.ai/pwa/traxer-192-v2.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.traxer.ai/api/v1/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer trx_live_* or trx_test_* API key issued free at https://www.traxer.ai/developers (all 8 tools + provenance:urls unlocked on $0 Sandbox, 1,000 calls/mo).",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@traxer/powersports-mcp",
+      "version": "0.5.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "TRAXER_API_KEY",
+          "description": "Scoped Traxer Powersports API key (trx_live_* or trx_test_*) from https://www.traxer.ai/developers — required for remote cloud catalog resolution.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/traxer-ai/powersports-mcp",
+    "source": "github"
+  }
+}
