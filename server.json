@@ -3,7 +3,7 @@
   "name": "ai.traxer/powersports-mcp",
   "title": "Traxer Powersports Consequential Truth MCP",
   "description": "Verified OEM powersports specs, VIN decode, maintenance, CPSC recalls & diagnostics (8 tools).",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "websiteUrl": "https://www.traxer.ai/developers",
   "icons": [
     {
