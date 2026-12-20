@@ -1,27 +1,53 @@
-# `@traxer/powersports-mcp` (`ai.traxer/powersports-mcp`)
+# Traxer Powersports MCP (`@traxer/powersports-mcp`)
 
-Deterministic powersports truth via the Model Context Protocol (MCP) — **8 tools**, 1:1 parity with the Traxer OpenAPI `3.1.0` REST API (`https://www.traxer.ai/openapi/traxer-powersports-v1.json`):
+Flagship powersports ownership, used-buying, and deterministic diagnostic intelligence via the **Model Context Protocol (MCP)** — covering **all 5 powersports categories**: **UTVs, ATVs, Dirt Bikes (MX), Snowmobiles, and Personal Watercraft (PWC)**.
 
-1. **`resolve_powersports_machine`** (`POST /api/v1/identity/resolve`, scope `identity:read`) — Canonical ATV & UTV identity (plus snowmobile & personal watercraft catalog IDs) by `configurationId`, 17-char `vin`/`pin`, `hin`, `oemModelCode`, or `year`/`make`/`model`/`trim` (`14,731+` published configurations; never silently collapses sibling trims).
-2. **`get_verified_machine_specs`** (`GET /api/v1/machines/specs`, scope `specs:read`) — SHA-256-verified first-party OEM fluid capacities, tire pressures, spark-plug gaps, and fastener torques (`12,382+` verified claims across `2,309` ATV/UTV configurations; unpopulated configs fail closed).
-3. **`get_oem_maintenance_schedule`** (`GET /api/v1/machines/maintenance-schedule`, scope `maintenance:read`) — Deterministic OEM hour/mile/month maintenance intervals (`dueNow`, `upcoming`, `fullSchedule`) with `normal` vs. `severe` duty-cycle rules and fail-closed safety guards (`482+` verified maintenance task rows across `256` configs).
-4. **`verify_consumable_and_belt_fitment`** (`POST /api/v1/fitment/consumables`, scope `fitment:read`) — First-party OEM fluid, spark plug, and battery fitment (`3,825+` verified rows across `1,266` configurations) with HD/non-HD trim guards. Schema-supported assemblies: `drive_belt`, `engine_oil`, `oil_filter`, `oil_change_kit`, `air_filter`, `spark_plug`, `coolant`, `transmission_fluid`, `front_gearcase_fluid`, `rear_gearcase_fluid`, `brake_fluid`, `brake_pad_front`, `brake_pad_rear`, `battery` *(primarily fluids, plugs & batteries today; unpopulated config/assembly pairs fail closed with `abstained: true`)*.
-5. **`check_machine_recalls`** (`GET /api/v1/machines/recalls`, scope `recalls:read`) — Official U.S. Government CPSC off-road safety recall campaigns (`120+` distinct CPSC recall campaigns / `996` catalog recall mappings across `3,432` recall-verified configurations; U.S.-only scope) with honest `recallSyncCoverage` metadata (Canada / Transport Canada, EU, and USCG-regulated watercraft fail closed).
-6. **`retrieve_oem_manual_passages`** (`POST /api/v1/manuals/retrieve`, scope `manuals:read`) — IP-safe, citation-only OEM Owner's Manual lookup (`1,542+` indexed passages across `1,414` unique deduplicated OEM owner's manuals; hard-locked to `citation_only` on public keys — returns bibliographic page/section citations, extracted numeric parameters, SHA-256 hashes, and official OEM portal links with zero verbatim prose redistribution; FSMs fail closed).
-7. **`triage_powersports_symptom`** (`POST /api/v1/diagnostics/triage`, scope `diagnostics:read`) — Safety-gated Shop-Foreman diagnostic triage with immediate life-safety stop detection, ranked probable causes, OEM fault-code (`dtcCode`) routing, OEM-grounded ordered diagnostic plans, and targeted disambiguation.
-8. **`diagnose_vehicle_issue`** (`POST /api/v1/diagnostics/reason`, scope `diagnostics:read`) — Zero-LLM multi-step OEM diagnostic intelligence engine across major ATV/UTV OEMs (`Symptom -> Ordered OEM Test (real thresholds) -> Finding Evaluation & Branching -> Verified Repair & Fitment`), with strict 3-tier epistemic gating (`probable_oem_diagnostic`, `unsupported_abstention`, and staged `confirmed_oem_and_outcome`) and fail-closed safety guards for EVs, PWCs, diesels, snowmobiles, motorcycles, and 2-strokes.
+Every tool runs deterministically (`$0.00` marginal LLM cost, `120–450ms` live responses, fail-closed abstention over hallucination, `sponsored: false` commercial neutrality).
 
-Every tool returns a structured deterministic envelope (`$0.00` marginal LLM cost, `135–365ms` warm deterministic lookup, fail-closed abstention over hallucination, `sponsored: false` commercial neutrality enforced). All 8 tools support `responseFormat: "concise" | "detailed"` (MCP defaults to `"concise"` to save agent context tokens).
+---
 
-## Free Sandbox Tier (`$0 / mo`, All 8 Tools + `provenance:urls`)
+## Option 1: Zero-Auth Public Remote MCP (No API Key Required — Recommended for Quick Start)
 
-Issue a free instant `trx_test_*` sandbox key at **https://www.traxer.ai/developers** — **$0/mo**, **1,000 calls/mo**, **15 req/min**, **all 8 tools + direct `provenance:urls` unlocked** (zero scope lockouts).
+Connect any Streamable-HTTP MCP client directly to **`https://www.traxer.ai/api/public/mcp`** (Official MCP Registry: `ai.traxer/powersports-public-mcp`) — zero sign-up, read-only (`readOnlyHint: true`, `destructiveHint: false`):
+
+```json
+{
+  "mcpServers": {
+    "traxer-powersports-public": {
+      "url": "https://www.traxer.ai/api/public/mcp"
+    }
+  }
+}
+```
+
+### 6 Flagship Public Tools (All 5 Categories)
+1. **`analyze_used_powersports_buycheck`** — 5-category BuyCheck pre-purchase audit (UTV, ATV, Dirt Bike, Snowmobile, Watercraft): powertrain physics, known model failure traps & repair cost bands, seller interrogation questions, orphan-brand / Gate-E high-voltage EV safety cards, and CPSC vs. USCG recall routing (EN + `es-US`).
+2. **`triage_powersports_symptom`** — Safety-gated Shop-Foreman diagnostic triage with immediate EN/ES life-safety stop detection, ranked probable causes, OEM fault-code routing, and ordered inspection checks (plus honest abstention + platform checkpoints for 2-strokes, diesels, EVs, MX, sleds, and PWC).
+3. **`lookup_public_fluid_specs`** — Verified OEM ATV/UTV fluid capacities, grades, and consumable part numbers across `1,234` verified configurations (`https://www.traxer.ai/tools/fluid-capacity-finder`). Fails closed when unverified.
+4. **`search_public_cpsc_recalls`** — Daily-synced official U.S. CPSC off-road safety recall lookup by VIN/PIN, make, model, or year, plus official OEM VIN portals (`https://www.traxer.ai/recalls`).
+5. **`check_utv_street_legal_state`** — 50-state + DC UTV street-legal tiers (1–5), required equipment checklists, reciprocity, `.gov` statute links, and mandatory local-law disclaimer (`https://www.traxer.ai/tools/utv-street-legal-map`).
+6. **`decode_powersports_fault_code`** — 41 curated high-frequency Polaris, Can-Am, Honda, Yamaha, and Kawasaki OEM fault codes with `stop` / `limp` / `check` severity and first checks (`https://www.traxer.ai/tools/fault-code-decoder`).
+
+---
+
+## Option 2: Full Developer Hosted Remote MCP (`ai.traxer/powersports-mcp`, 8 Tools)
+
+For full machine-identity resolution (`14,731+` configs), SHA-256-verified OEM specs, maintenance schedules, consumable/belt fitment, citation-only OEM Owner's Manual retrieval, and multi-step diagnostic reasoning, connect to **`https://www.traxer.ai/api/v1/mcp`** (1:1 parity with the OpenAPI `3.1.0` REST API at `https://www.traxer.ai/openapi/traxer-powersports-v1.json`):
+
+1. **`resolve_powersports_machine`** (`POST /api/v1/identity/resolve`, scope `identity:read`) — Canonical machine identity by `configurationId`, 17-char `vin`/`pin`, `hin`, `oemModelCode`, or `year`/`make`/`model`/`trim`.
+2. **`get_verified_machine_specs`** (`GET /api/v1/machines/specs`, scope `specs:read`) — SHA-256-verified first-party OEM fluid capacities, tire pressures, spark-plug gaps, and fastener torques.
+3. **`get_oem_maintenance_schedule`** (`GET /api/v1/machines/maintenance-schedule`, scope `maintenance:read`) — Deterministic OEM hour/mile/month intervals (`dueNow`, `upcoming`, `fullSchedule`) with `normal` vs. `severe` duty-cycle rules.
+4. **`verify_consumable_and_belt_fitment`** (`POST /api/v1/fitment/consumables`, scope `fitment:read`) — First-party OEM fluid, spark plug, battery, and belt fitment with HD/non-HD trim guards.
+5. **`check_machine_recalls`** (`GET /api/v1/machines/recalls`, scope `recalls:read`) — Official U.S. Government CPSC off-road safety recall campaigns linked to verified configurations.
+6. **`retrieve_oem_manual_passages`** (`POST /api/v1/manuals/retrieve`, scope `manuals:read`) — IP-safe, citation-only OEM Owner's Manual lookup (page/section citations, extracted numeric parameters, SHA-256 hashes, official OEM links; zero verbatim prose redistribution).
+7. **`triage_powersports_symptom`** (`POST /api/v1/diagnostics/triage`, scope `diagnostics:read`) — Safety-gated Shop-Foreman diagnostic triage with OEM-grounded ordered plans.
+8. **`diagnose_vehicle_issue`** (`POST /api/v1/diagnostics/reason`, scope `diagnostics:read`) — Zero-LLM multi-step OEM diagnostic reasoning with 3-tier epistemic gating.
+
+### Free Developer Sandbox Tier (`$0 / mo`, All 8 Tools)
+
+Issue an instant `trx_test_*` sandbox key at **https://www.traxer.ai/developers** — **$0/mo**, **1,000 calls/mo**, **15 req/min**, **all 8 tools + `provenance:urls` unlocked**.
 
 > **API Key Security:** Never paste your Traxer API key (`trx_live_*` or `trx_test_*`) into third-party web playgrounds, directory testers, or hosted proxy sites. Always connect directly to `https://www.traxer.ai/api/v1/mcp` from your own MCP client or local `npx @traxer/powersports-mcp` process. If you ever paste a key into a third-party site, revoke and rotate it immediately at https://www.traxer.ai/developers.
-
-## Option A: Zero-Install Hosted Remote MCP (Live Now — Recommended)
-
-Connect Claude Desktop, Claude Code, Cursor, Windsurf, or any Streamable-HTTP MCP (`2025-06-18`) client directly today (supports unauthenticated `initialize`, `ping`, `tools/list`, `resources/list`, and `resources/templates/list` discovery):
 
 ```json
 {
@@ -36,9 +62,11 @@ Connect Claude Desktop, Claude Code, Cursor, Windsurf, or any Streamable-HTTP MC
 }
 ```
 
-## Option B: Local Stdio MCP Wrapper (`@traxer/powersports-mcp`)
+---
 
-The Hosted Remote MCP endpoint above is live in production now with zero installation. For stdio-only MCP clients, run `@traxer/powersports-mcp` directly via `npx`:
+## Option 3: Local Stdio MCP Wrapper (`@traxer/powersports-mcp`)
+
+For stdio-only MCP clients, run `@traxer/powersports-mcp` via `npx`:
 
 ```json
 {
@@ -54,14 +82,22 @@ The Hosted Remote MCP endpoint above is live in production now with zero install
 }
 ```
 
-## Machine-Readable Discovery
+---
 
+## Live Public Tools & Machine-Readable Discovery
+
+- **Traxer Platform & Free Garage:** https://www.traxer.ai
+- **Traxer BuyCheck (All 5 Categories):** https://www.traxer.ai/buycheck
+- **Free OEM Fluid Capacity Finder:** https://www.traxer.ai/tools/fluid-capacity-finder
+- **U.S. CPSC Off-Road Recall Checker:** https://www.traxer.ai/recalls
+- **50-State + DC UTV Street-Legal Map:** https://www.traxer.ai/tools/utv-street-legal-map
+- **OEM Fault Code Decoder:** https://www.traxer.ai/tools/fault-code-decoder
 - **Developer Console & Free Keys:** https://www.traxer.ai/developers
-- **Hosted Remote MCP (`streamable-http`):** https://www.traxer.ai/api/v1/mcp
-- **MCP Discovery Manifest:** https://www.traxer.ai/.well-known/mcp.json
-- **SEP-1649 Server Card:** https://www.traxer.ai/.well-known/mcp/server-card.json
+- **Zero-Auth Public MCP (`streamable-http`):** https://www.traxer.ai/api/public/mcp
+- **Authenticated Developer MCP (`streamable-http`):** https://www.traxer.ai/api/v1/mcp
 - **OpenAPI `3.1.0` Spec:** https://www.traxer.ai/openapi/traxer-powersports-v1.json
-- **LLM Reference:** https://www.traxer.ai/llms-full.txt
+- **LLM Reference:** https://www.traxer.ai/llms.txt & https://www.traxer.ai/llms-full.txt
+- **Support:** https://www.traxer.ai/support · help@traxer.ai
 
 ## License, Legal & Non-Affiliation
 
