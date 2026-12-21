@@ -1,5 +1,7 @@
 # Traxer Powersports MCP (`@traxer/powersports-mcp`)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-traxer-ai-powersports-mcp-2f48e855/badge.svg)](https://www.tensorblock.co/mcp/servers/github-traxer-ai-powersports-mcp-2f48e855)
+
 Flagship powersports ownership, used-buying, and deterministic diagnostic intelligence via the **Model Context Protocol (MCP)** — covering **all 5 powersports categories**: **UTVs, ATVs, Dirt Bikes (MX), Snowmobiles, and Personal Watercraft (PWC)**.
 
 Every tool runs deterministically (`$0.00` marginal LLM cost, `120–450ms` live responses, fail-closed abstention over hallucination, `sponsored: false` commercial neutrality).
